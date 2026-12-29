@@ -1,0 +1,14 @@
+{
+  "dark": {
+    "base": "#18191d", "surface": "#202126", "overlay": "#2b2b31", "highlight": "#41414a",
+    "muted": "#898b96", "subtle": "#adb0b5", "text": "#e0e6da",
+    "core": "#5dff9b", "moss": "#8bb347", "redstone": "#ff6b61", "glowberry": "#f2b84b",
+    "lapis": "#7aa5f5", "prismarine": "#5fcfc4", "amethyst": "#c49bf0"
+  },
+  "light": {
+    "base": "#f3f4ea", "surface": "#fbfcf5", "overlay": "#e6e9d9", "highlight": "#d3d8c2",
+    "muted": "#676e5b", "subtle": "#555b4c", "text": "#2b2b31",
+    "core": "#08783f", "moss": "#626d12", "redstone": "#b3352c", "glowberry": "#8a5a00",
+    "lapis": "#2f5fb3", "prismarine": "#0f6a80", "amethyst": "#7a45ad"
+  }
+}

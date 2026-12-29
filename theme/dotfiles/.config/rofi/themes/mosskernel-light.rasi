@@ -1,0 +1,26 @@
+/* mosskernel (light) */
+* {
+    bg-base:          #f3f4ea;
+    bg-surface:       #fbfcf5;
+    bg-overlay:       #e6e9d9;
+
+    fg-text:          #2b2b31;
+    fg-subtle:        #555b4c;
+    fg-muted:         #676e5b;
+
+    /* Names config.rasi already uses */
+    accent-love:      #b3352c;  /* redstone */
+    accent-gold:      #8a5a00;  /* glowberry */
+    accent-rose:      #08783f;  /* core */
+    accent-pine:      #2f5fb3;  /* lapis */
+    accent-foam:      #0f6a80;  /* prismarine */
+    accent-iris:      #626d12;  /* moss */
+
+    /* Alpha variants (#RRGGBBAA) */
+    bg-window:        #f3f4eaea;
+    bg-inputbar:      #fbfcf5e6;
+    border-muted:     #676e5b59;
+    border-subtle:    #676e5b40;
+    selected-bg:      #08783f26;
+    selected-border:  #08783f73;
+}

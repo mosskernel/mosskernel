@@ -1,0 +1,23 @@
+/* mosskernel (light) */
+@define-color base       #f3f4ea;
+@define-color surface    #fbfcf5;
+@define-color overlay    #e6e9d9;
+@define-color highlight  #d3d8c2;
+@define-color muted      #676e5b;
+@define-color subtle     #555b4c;
+@define-color text       #2b2b31;
+@define-color core       #08783f;
+@define-color moss       #626d12;
+@define-color redstone   #b3352c;
+@define-color glowberry  #8a5a00;
+@define-color lapis      #2f5fb3;
+@define-color prismarine #0f6a80;
+@define-color amethyst   #7a45ad;
+
+/* The names style.css already uses */
+@define-color love       @redstone;
+@define-color gold       @glowberry;
+@define-color rose       @core;
+@define-color pine       @lapis;
+@define-color foam       @prismarine;
+@define-color iris       @moss;

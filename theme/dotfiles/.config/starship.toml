@@ -1,0 +1,30 @@
+# Named colours come from kitty, so the prompt follows dark and light
+add_newline = false
+format = """
+$directory\
+$git_branch\
+$git_status\
+$character"""
+
+[directory]
+style = "bold bright-green" # core
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "green" # moss
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "red" # redstone
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[❯](bright-green)" # core
+error_symbol = "[❯](red)"            # redstone
+
+[cmd_duration]
+min_time = 2_000
+style = "yellow" # glowberry
+format = "took [$duration]($style) "
