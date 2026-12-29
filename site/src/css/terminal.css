@@ -1,0 +1,283 @@
+/* twankuipers.nl: one terminal window, drawn on a character grid.
+   The build puts the colours in front, from theme/palette.json. */
+
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
+
+:root {
+	--page: #17231e;
+	--shadow: 0 30px 80px rgba(0, 0, 0, .5);
+	--wallpaper: url('../img/wallpaper-dark.webp');
+
+	--mono: 'JetBrains Mono', ui-monospace, monospace;
+	--cell-h: 22px;
+	/* JetBrains Mono advances 0.6em: 8.4px at 14px. Letter-spacing rounds the cell up to a
+	   whole 9px so every column sits on a whole pixel and borders line up on every row. */
+	--cell-ls: 0.6px;
+	/* --cell-w is set by the host from the measured advance (1ch is rounded by the font metrics). */
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--page: #e3e8da;
+		--shadow: 0 24px 60px rgba(43, 43, 49, .2);
+		--wallpaper: url('../img/wallpaper-light.webp');
+		color-scheme: light;
+	}
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--page); }
+html, body { min-height: 100%; color: var(--text); font-family: var(--mono); }
+
+body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	min-height: 100vh;
+	min-height: 100svh;
+	padding: 24px;
+}
+
+/* The wallpaper covers the viewport. A fixed layer rather than background-attachment, which iOS
+   does not support. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--wallpaper) center bottom / cover no-repeat;
+}
+/* the plain version is for reading: no wallpaper */
+html.no-js body::before, html.plain body::before { display: none; }
+html.no-js, html.plain { background: var(--base); }
+
+a { color: var(--lapis); }
+
+/* skip link: first in tab order, visible only when focused */
+.skip {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	padding: 6px 12px;
+	background: var(--overlay);
+	color: var(--text);
+	border: 1px solid var(--core);
+	border-radius: 4px;
+	font-size: 13px;
+	z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+:focus-visible { outline: 2px solid var(--core); outline-offset: 2px; }
+
+/* ── window ──────────────────────────────────────────────── */
+
+.window {
+	display: flex;
+	flex-direction: column;
+	/* At most 121 × 32 cells of 9 × 22px, plus padding, border and titlebar. Rounded down to whole
+	   cells, so the grid fills the window; the plain values are for browsers without round(). */
+	--max-h: min(748px, calc(100svh - 140px));
+	width: min(1111px, 100%);
+	width: calc(round(down, min(1111px, 100%) - 22px, 9px) + 22px);
+	height: var(--max-h);
+	min-height: 260px;
+	background: var(--base);
+	border: 1px solid var(--highlight);
+	border-radius: 6px;
+	overflow: hidden;
+	box-shadow: var(--shadow);
+}
+
+.titlebar {
+	flex: none;
+	position: relative;
+	height: 30px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 12px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--highlight);
+	font-size: 12px;
+	color: var(--subtle);
+	user-select: none;
+}
+
+.titlebar .title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: calc(100% - 180px); }
+
+.titlebar .mark { position: absolute; left: 10px; top: 7px; width: 16px; height: 16px; image-rendering: pixelated; }
+
+.titlebar .controls { position: absolute; right: 6px; top: 0; bottom: 0; display: flex; align-items: center; gap: 2px; }
+
+.titlebar button {
+	width: 28px;
+	height: 24px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--subtle);
+	font: 13px var(--mono);
+	cursor: pointer;
+}
+.titlebar button:hover { background: var(--overlay); color: var(--text); }
+.titlebar button[data-win="close"]:hover { background: var(--redstone); color: var(--base); }
+
+.term { position: relative; flex: 1; min-height: 0; padding: 6px 10px; cursor: text; }
+
+@supports (height: round(down, 10px, 3px)) {
+	.window { height: calc(round(down, var(--max-h) - 44px, var(--cell-h)) + 44px); }
+}
+
+.window.max { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; border: 0; z-index: 5; }
+
+.window.min {
+	position: fixed;
+	left: 50%;
+	bottom: 0;
+	transform: translateX(-50%);
+	width: min(420px, 100%);
+	height: 31px;
+	min-height: 0;
+	border-radius: 6px 6px 0 0;
+	z-index: 5;
+	cursor: pointer;
+}
+.window.min .term { display: none; }
+
+/* ── grid ────────────────────────────────────────────────── */
+
+.grid {
+	font: 14px/var(--cell-h) var(--mono);
+	font-variant-ligatures: none;
+	letter-spacing: var(--cell-ls);
+	line-height: var(--cell-h);
+	white-space: pre;
+	overflow: hidden;
+	height: 100%;
+	color: var(--text);
+	--bc: var(--highlight);
+}
+:where(.grid a) { color: inherit; text-decoration: none; cursor: pointer; }
+.grid [data-act] { cursor: pointer; }
+.grid .w2 { display: inline-block; width: calc(2 * var(--cell-w, calc(1ch + var(--cell-ls)))); }
+
+.grid-input {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	border: 0;
+	padding: 0;
+	font-size: 16px; /* keeps iOS from zooming on focus */
+	pointer-events: none;
+}
+
+.cell-probe { position: absolute; visibility: hidden; white-space: pre; }
+
+/* colours and attributes: the only kinds of emphasis a terminal has */
+.text { color: var(--text); }
+.muted { color: var(--muted); }
+.subtle { color: var(--subtle); }
+.core { color: var(--core); }
+.moss { color: var(--moss); --bc: var(--moss); }
+.redstone { color: var(--redstone); --bc: var(--redstone); }
+.glowberry { color: var(--glowberry); }
+.lapis { color: var(--lapis); }
+.prismarine { color: var(--prismarine); }
+.amethyst { color: var(--amethyst); }
+.b { font-weight: 700; }
+.i { font-style: italic; }
+.u { text-decoration: underline; text-underline-offset: 3px; }
+.grid a.u:hover, .grid a:hover .u { text-decoration-thickness: 2px; }
+.rev, .sel { background: var(--moss); color: var(--base); }
+.tabsel { background: var(--overlay); color: var(--core); font-weight: 700; }
+.code { background: var(--surface); }
+.cursor { background: var(--core); color: var(--base); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { background: transparent; color: inherit; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+/* box-drawing glyphs: one cell each, the line drawn by CSS so borders join seamlessly */
+.bx { display: inline-block; width: var(--cell-w, calc(1ch + var(--cell-ls))); height: var(--cell-h); vertical-align: top; position: relative; color: transparent; }
+.bx::before { content: ''; position: absolute; background: var(--bc); }
+/* segments overlap their neighbours by 1px, so half-pixel window positions never open a gap */
+.bx-v::before { left: calc(50% - .5px); width: 1px; top: -1px; bottom: -1px; }
+.bx-h::before { top: calc(50% - .5px); height: 1px; left: -1px; right: -1px; }
+.bx-tl::before, .bx-tr::before, .bx-bl::before, .bx-br::before { background: none; width: 50%; height: 50%; border: 1px solid var(--bc); }
+.bx-tl::before { left: calc(50% - .5px); top: calc(50% - .5px); border-right: 0; border-bottom: 0; border-top-left-radius: 5px; }
+.bx-tr::before { right: calc(50% - .5px); top: calc(50% - .5px); border-left: 0; border-bottom: 0; border-top-right-radius: 5px; }
+.bx-bl::before { left: calc(50% - .5px); bottom: calc(50% - .5px); border-right: 0; border-top: 0; border-bottom-left-radius: 5px; }
+.bx-br::before { right: calc(50% - .5px); bottom: calc(50% - .5px); border-left: 0; border-top: 0; border-bottom-right-radius: 5px; }
+.bx-thumb { --bc: var(--moss); }
+.bx-thumb::before { left: calc(50% - 1.5px); width: 3px; }
+.rev .bx, .sel .bx { --bc: var(--base); }
+
+/* ── buttons below the window ────────────────────────────── */
+
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.btn {
+	background: var(--surface);
+	color: var(--subtle);
+	text-decoration: none;
+	font-size: 13px;
+	border: 1px solid var(--highlight);
+	padding: 6px 14px;
+	border-radius: 4px;
+}
+.btn:hover { color: var(--text); border-color: var(--moss); }
+.btn.on { color: var(--text); border-color: var(--moss); }
+
+/* Sits close under the buttons it explains, so it pulls up into the body gap. */
+.footnote { margin-top: -8px; color: var(--subtle); font-size: 11px; text-align: center; }
+.footnote em { color: var(--moss); font-style: italic; }
+
+/* ── plain version ───────────────────────────────────────── */
+
+/* With the terminal shown, the plain copy is for screen readers only. */
+html.js:not(.plain) #plain {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+html.no-js .window, html.plain .window,
+html.no-js .footnote, html.plain .footnote { display: none; }
+html.no-js body, html.plain body { justify-content: flex-start; }
+
+#plain { width: min(720px, 100%); line-height: 1.6; font-size: 14px; }
+#plain .site-header { margin-bottom: 32px; }
+#plain h1 { color: var(--core); font-size: 20px; }
+#plain h2 { color: var(--moss); font-size: 16px; margin: 32px 0 12px; }
+#plain h3, #plain .entry-title { color: var(--glowberry); font-size: 15px; margin: 24px 0 6px; }
+#plain p, #plain ul, #plain pre, #plain blockquote { margin: 8px 0; }
+#plain ul { padding-left: 20px; }
+#plain .site-intro, #plain .site-status, #plain .entry-meta, #plain .paper-venue { color: var(--subtle); }
+#plain .tags { display: inline; list-style: none; padding: 0; }
+#plain .tags li { display: inline; }
+#plain .tags li + li::before { content: ' · '; color: var(--muted); }
+#plain .status { margin-left: 12px; }
+#plain .paper-venue { display: block; }
+#plain .links { list-style: none; padding: 0; display: flex; gap: 14px; }
+#plain code { color: var(--moss); }
+#plain pre { background: var(--surface); padding: 10px; }
+html.plain #plain pre, html.no-js #plain pre { overflow-x: auto; }
+#plain blockquote { border-left: 2px solid var(--highlight); padding-left: 12px; color: var(--subtle); }
+#plain .paper-label { color: var(--muted); margin-right: 8px; }
+#plain .entry { border-top: 1px solid var(--highlight); padding-top: 4px; }
+
+@media (max-width: 600px) {
+	body { padding: 8px; gap: 12px; }
+	.window { --max-h: calc(100svh - 110px); }
+	.titlebar .title { max-width: calc(100% - 118px); text-align: left; margin: 0 auto 0 22px; }
+}

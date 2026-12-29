@@ -1,0 +1,18 @@
+if only `git config push.force` was a real thing.
+git blame always points to me.
+merge conflicts are just the universe telling you to rewrite it from scratch.
+a segfault is just the computer's way of saying 'interesting choice'.
+I am writing a compiler so I can stop being judged by other people's compilers.
+I configured my editor for three hours today. I wrote four lines of code.
+my dotfiles are more documented than my actual projects.
+if it's slow, it's wrong.
+abstraction is just complexity with better marketing.
+the best code is the code you didn't write. the second best is mine.
+low level is not a skill. it is a personality disorder.
+I am the undefined behaviour.
+the world would be better off if offensive programming was a thing
+an unchecked assumption is just a bug with confidence.
+null is a promise you made and forgot about.
+requires: you know what you're doing. ensures: you don't.
+postconditions are just comments that actually mean something.
+I don't write defensive code. I write code that makes you defensive.

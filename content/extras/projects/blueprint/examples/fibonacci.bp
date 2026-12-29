@@ -1,0 +1,18 @@
+// Blueprint — fibonacci
+
+blueprint FibonacciSequence {
+    public fibonacci(n) {
+        input: n: u32;
+        output: u32;
+        default: n == 0 ==> 0;
+        default: n == 1 ==> 1;
+        ensures: (n > 1) ==> (fibonacci == fibonacci(n-1) + fibonacci(n-2));
+    }
+}
+
+class RecursiveFibonacciCalculator : FibonacciSequence {
+    public u32 fibonacci(u32 n) {
+        // Base cases handled by blueprint contracts
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}

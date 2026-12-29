@@ -6,7 +6,7 @@ text{font-family:JBM,'JetBrains Mono',ui-monospace,monospace;font-size:13px;whit
 .base{fill:#18191d}.surface{fill:#202126}.overlay{fill:#2b2b31}.highlight{fill:#41414a}.muted{fill:#898b96}.subtle{fill:#adb0b5}.text{fill:#e0e6da}.core{fill:#5dff9b}.moss{fill:#8bb347}.redstone{fill:#ff6b61}.glowberry{fill:#f2b84b}.lapis{fill:#7aa5f5}.prismarine{fill:#5fcfc4}.amethyst{fill:#c49bf0}
 #c1{opacity:0;animation:c1 0.54s steps(6) 1.09s backwards}@keyframes c1{from{opacity:1;transform:translateX(-46.8px)}to{opacity:1;transform:none}}
 #c2{opacity:0;animation:c2 1.26s steps(14) 3.09s backwards}@keyframes c2{from{opacity:1;transform:translateX(-109.2px)}to{opacity:1;transform:none}}
-.f{animation:f 36s linear infinite backwards}@keyframes f{0%{opacity:0}1%,15.67%{opacity:1}16.67%,100%{opacity:0}}
+.f{animation:f 108s linear infinite backwards}@keyframes f{0%{opacity:0}1%,4.56%{opacity:1}5.56%,100%{opacity:0}}
 text{font-size:13px}
 .out{animation:out .01s backwards}@keyframes out{from{opacity:0}}
 .cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
@@ -34,12 +34,24 @@ text{font-size:13px}
 <g class="out" style="animation-delay:2.51s"><text x="28" y="311" class="moss" >editor</text><text x="90.4" y="311" class="subtle" >neovim, inside a terminal</text></g>
 <g class="out" style="animation-delay:2.60s"><text x="28" y="344" class="moss b" >~</text><text x="43.6" y="344" class="core b" >❯</text></g>
 <g class="out" style="animation-delay:3.09s"><text x="59.2" y="344" class="text" >fortune | moss</text></g><rect id="c2" class="base" x="168.4" y="331" width="110.2" height="19"/>
-<g class="f" style="animation-delay:4.60s"><text x="28" y="365" class="glowberry" >low level is not a skill. it is a personality</text><text x="28" y="386" class="glowberry" >disorder.</text></g>
-<g class="f" style="animation-delay:10.60s" opacity="0"><text x="28" y="365" class="glowberry" >I am the undefined behaviour.</text></g>
-<g class="f" style="animation-delay:16.60s" opacity="0"><text x="28" y="365" class="glowberry" >a segfault is just the computer's way of saying</text><text x="28" y="386" class="glowberry" >'interesting choice'.</text></g>
-<g class="f" style="animation-delay:22.60s" opacity="0"><text x="28" y="365" class="glowberry" >requires: you know what you're doing. ensures:</text><text x="28" y="386" class="glowberry" >you don't.</text></g>
-<g class="f" style="animation-delay:28.60s" opacity="0"><text x="28" y="365" class="glowberry" >I have 847 lines in my init.lua. I am not sorry.</text></g>
-<g class="f" style="animation-delay:34.60s" opacity="0"><text x="28" y="365" class="glowberry" >I don't write defensive code. I write code that</text><text x="28" y="386" class="glowberry" >makes you defensive.</text></g>
+<g class="f" style="animation-delay:4.60s"><text x="28" y="365" class="glowberry" >if only `git config push.force` was a real thing.</text></g>
+<g class="f" style="animation-delay:10.60s" opacity="0"><text x="28" y="365" class="glowberry" >git blame always points to me.</text></g>
+<g class="f" style="animation-delay:16.60s" opacity="0"><text x="28" y="365" class="glowberry" >merge conflicts are just the universe telling you</text><text x="28" y="386" class="glowberry" >to rewrite it from scratch.</text></g>
+<g class="f" style="animation-delay:22.60s" opacity="0"><text x="28" y="365" class="glowberry" >a segfault is just the computer's way of saying</text><text x="28" y="386" class="glowberry" >'interesting choice'.</text></g>
+<g class="f" style="animation-delay:28.60s" opacity="0"><text x="28" y="365" class="glowberry" >I am writing a compiler so I can stop being</text><text x="28" y="386" class="glowberry" >judged by other people's compilers.</text></g>
+<g class="f" style="animation-delay:34.60s" opacity="0"><text x="28" y="365" class="glowberry" >I configured my editor for three hours today. I</text><text x="28" y="386" class="glowberry" >wrote four lines of code.</text></g>
+<g class="f" style="animation-delay:40.60s" opacity="0"><text x="28" y="365" class="glowberry" >my dotfiles are more documented than my actual</text><text x="28" y="386" class="glowberry" >projects.</text></g>
+<g class="f" style="animation-delay:46.60s" opacity="0"><text x="28" y="365" class="glowberry" >if it's slow, it's wrong.</text></g>
+<g class="f" style="animation-delay:52.60s" opacity="0"><text x="28" y="365" class="glowberry" >abstraction is just complexity with better</text><text x="28" y="386" class="glowberry" >marketing.</text></g>
+<g class="f" style="animation-delay:58.60s" opacity="0"><text x="28" y="365" class="glowberry" >the best code is the code you didn't write. the</text><text x="28" y="386" class="glowberry" >second best is mine.</text></g>
+<g class="f" style="animation-delay:64.60s" opacity="0"><text x="28" y="365" class="glowberry" >low level is not a skill. it is a personality</text><text x="28" y="386" class="glowberry" >disorder.</text></g>
+<g class="f" style="animation-delay:70.60s" opacity="0"><text x="28" y="365" class="glowberry" >I am the undefined behaviour.</text></g>
+<g class="f" style="animation-delay:76.60s" opacity="0"><text x="28" y="365" class="glowberry" >the world would be better off if offensive</text><text x="28" y="386" class="glowberry" >programming was a thing</text></g>
+<g class="f" style="animation-delay:82.60s" opacity="0"><text x="28" y="365" class="glowberry" >an unchecked assumption is just a bug with</text><text x="28" y="386" class="glowberry" >confidence.</text></g>
+<g class="f" style="animation-delay:88.60s" opacity="0"><text x="28" y="365" class="glowberry" >null is a promise you made and forgot about.</text></g>
+<g class="f" style="animation-delay:94.60s" opacity="0"><text x="28" y="365" class="glowberry" >requires: you know what you're doing. ensures:</text><text x="28" y="386" class="glowberry" >you don't.</text></g>
+<g class="f" style="animation-delay:100.60s" opacity="0"><text x="28" y="365" class="glowberry" >postconditions are just comments that actually</text><text x="28" y="386" class="glowberry" >mean something.</text></g>
+<g class="f" style="animation-delay:106.60s" opacity="0"><text x="28" y="365" class="glowberry" >I don't write defensive code. I write code that</text><text x="28" y="386" class="glowberry" >makes you defensive.</text></g>
 <g class="out" style="animation-delay:4.60s"><text x="28" y="407" class="moss b" >~</text><text x="43.6" y="407" class="core b" >❯</text><rect class="core cur" x="59.2" y="395" width="7.8" height="16"/></g>
 </g>
 </svg>

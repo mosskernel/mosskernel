@@ -1,14 +1,22 @@
-// Draws the profile README's images: content.mjs + theme/ → profile/img/*.svg
-// Usage: node profile/build.mjs (no dependencies)
+// Builds the profile: content/ + theme/ + profile/ → README.md and profile/img/*.svg
+// Usage: npm run profile
 //
 // GitHub strips CSS from a README, but not from an SVG shown as an image. Such an image
 // can't load other files, so the font and wallpaper are embedded in each one.
 
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { hero, cards, buttons, hotbar } from './content.mjs';
+import { fileURLToPath } from 'node:url';
+import { loadContent } from '../site/lib/content.mjs';
+import { STATUS_COLOURS } from '../site/lib/hub-data.mjs';
+import { facts, extraCards, website, buttonColours, hotbar } from './content.mjs';
 
 const file = path => new URL(path, import.meta.url);
 const base64 = async path => (await readFile(file(path))).toString('base64');
+
+const { site, projects, fortunes } = await loadContent(fileURLToPath(file('../content')));
+const hero = { title: 'twan@mosskernel: ~', name: site.name, intro: site.intro, facts: [['study', site.status], ...facts], fortunes };
+const cards = [...projects.filter(p => p.card), ...extraCards];
+const buttons = [website, ...site.links.filter(l => l.label !== 'github')].map(l => ({ ...l, id: l.label.replace(/\W/g, '-'), colour: buttonColours[l.label] ?? 'subtle' }));
 
 const palettes = JSON.parse(await readFile(file('../theme/palette.json'), 'utf8'));
 const fonts = { 400: await base64('fonts/Regular.woff2'), 700: await base64('fonts/Bold.woff2') };
@@ -171,10 +179,10 @@ function drawCard(mode, card, index) {
 	const c = palettes[mode];
 	const [W, H] = [418, 152];
 	const moss = drawMoss(W, H, index + 1);
-	const lines = wrap(card.text, 48);
+	const lines = wrap(card.card, 48);
 	if (lines.length > 3) throw new Error(`${card.id}: text takes ${lines.length} lines, 3 fit`);
 	const status = card.status
-		? text(W - 18, 31, card.colour, `● ${card.status}`, 'text-anchor="end" style="font-size:12px"')
+		? text(W - 18, 31, STATUS_COLOURS[card.statusKind] ?? 'subtle', `● ${card.status}`, 'text-anchor="end" style="font-size:12px"')
 		: '';
 	return svg(mode, W, H, card.name, `<defs><clipPath id="r"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="6"/></clipPath></defs>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="6" fill="${c.base}"/>
@@ -182,7 +190,7 @@ function drawCard(mode, card, index) {
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="6" fill="none" stroke="${c.highlight}"/>
 ${text(18, 32, 'core b', card.name, 'style="font-size:16px"')}
 ${status}
-${text(18, 52, 'muted', card.tags, 'style="font-size:12px"')}
+${text(18, 52, 'muted', card.tags.join(' · '), 'style="font-size:12px"')}
 ${lines.map((line, i) => text(18, 77 + i * 19, 'text', line)).join('\n')}`);
 }
 
@@ -233,3 +241,26 @@ for (const mode of ['dark', 'light']) {
 	};
 	for (const [name, content] of Object.entries(images)) await writeFile(file(`img/${name}-${mode}.svg`), content);
 }
+
+// ── README.md ──────────────────────────────────────────────
+
+const picture = (name, alt, size, narrow = false) => {
+	const source = (media, image) => `<source media="${media}" srcset="profile/img/${image}.svg">`;
+	const phone = narrow ? ['dark', 'light'].map(m => source(`(max-width: 600px) and (prefers-color-scheme: ${m})`, `${name}-narrow-${m}`)).join('') : '';
+	return `<picture>${phone}${source('(prefers-color-scheme: dark)', `${name}-dark`)}<img src="profile/img/${name}-light.svg" alt="${esc(alt)}" ${size}></picture>`;
+};
+const link = (href, content) => `<a href="${esc(href)}">${content}</a>`;
+
+const values = {
+	hero: link(website.href, picture('hero', `${hero.name}. ${hero.intro} ${hero.facts.map(([key, value]) => `${key}: ${value}.`).join(' ')}`, 'width="100%"', true)),
+	buttons: buttons.map(b => link(b.href, picture(`button-${b.id}`, b.label, 'height="38"'))).join('\n'),
+	cards: cards.map(c => link(c.repo, picture(`card-${c.id}`, `${c.name}: ${c.card}`, 'width="418"'))).join('\n'),
+	hotbar: link('theme', picture('hotbar', `The mosskernel palette as a hotbar: ${hotbar.join(', ')}`, 'width="100%"')),
+	list: cards.map((c) => {
+		const more = [c.url && `[${new URL(c.url).host}](${c.url})`, c.paper && `[paper](${c.paper.href})`].filter(Boolean);
+		return `- **[${c.name}](${c.repo})**: ${c.card}${more.length ? ` (${more.join(', ')})` : ''}`;
+	}).join('\n'),
+	email: site.links.find(l => l.label === 'email').href,
+};
+const template = await readFile(file('README.template.md'), 'utf8');
+await writeFile(file('../README.md'), template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]));

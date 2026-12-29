@@ -1,0 +1,12 @@
+title: "Twan Kuipers: projects"
+name: twan kuipers
+intro: Compilers, language design and tools close to the machine.
+status: MSc CS @ University of Twente
+description: Projects by Twan Kuipers, from the Blueprint language and its LLVM research to jEdit plugins and party games, with repositories, stories and live links.
+links:
+  - label: github
+    href: https://github.com/mosskernel
+  - label: email
+    href: mailto:twan+contact@twankuipers.nl
+  - label: linkedin
+    href: https://www.linkedin.com/in/twan-kuipers-951121305/

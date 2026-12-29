@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script>document.documentElement.classList.replace('no-js', 'js');</script>
+		<title>{{title}}</title>
+		<meta name="description" content="{{description}}" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="{{title}}" />
+		<meta property="og:description" content="{{description}}" />
+		<meta name="color-scheme" content="dark light" />
+		<link rel="icon" href="favicon.ico" sizes="48x48" />
+		<link rel="icon" href="img/mosskernel-mark.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="img/touch-icon.png" />
+		<link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="css/terminal.css" />
+	</head>
+	<body>
+		<a class="skip" href="#plain">plain version of this page</a>
+		<div class="window" role="region" aria-label="Terminal. A visual version of this page; use the plain version link or the buttons below if you prefer.">
+			<div class="titlebar">
+				<img class="mark" src="img/mosskernel-mark.svg" alt="" width="16" height="16" />
+				<span class="title" id="win-title">twan@twankuipers: ~</span>
+				<span class="controls">
+					<button type="button" data-win="min" aria-label="minimise">─</button>
+					<button type="button" data-win="max" aria-label="maximise">□</button>
+					<button type="button" data-win="close" aria-label="close">✕</button>
+				</span>
+			</div>
+			<div class="term">
+				<pre class="grid" aria-hidden="true"></pre>
+				<input class="grid-input" aria-label="terminal input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" />
+			</div>
+		</div>
+		{{buttons}}
+		<p class="footnote">For those who don't think this is very in<em>tui</em>tive</p>
+		<main id="plain" tabindex="-1">{{plain}}</main>
+		<script type="application/json" id="hub-data">{{data}}</script>
+		<script type="module" src="js/main.js"></script>
+	</body>
+</html>

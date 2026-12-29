@@ -6,7 +6,7 @@ A terminal in a mossy forest, in dark and light.
 
 | Dark | Light |
 | :--- | :--- |
-| [![Dark wallpaper: a moonlit lake between pine trees](wallpapers/mosskernel-wallpaper-preview.jpg)](dotfiles/.config/hypr/assets/mosskernel-wallpaper.png) | [![Light wallpaper: the same lake in a pale morning](wallpapers/mosskernel-light-wallpaper-preview.jpg)](dotfiles/.config/hypr/assets/mosskernel-light-wallpaper.png) |
+| [![Dark wallpaper: a moonlit lake between pine trees](wallpapers/mosskernel-wallpaper.webp)](dotfiles/.config/hypr/assets/mosskernel-wallpaper.png) | [![Light wallpaper: the same lake in a pale morning](wallpapers/mosskernel-light-wallpaper.webp)](dotfiles/.config/hypr/assets/mosskernel-light-wallpaper.png) |
 
 Click a wallpaper for the 3840 × 2160 original.
 
@@ -58,6 +58,6 @@ The font is JetBrains Mono, in [`fonts/`](fonts) under the [OFL](fonts/OFL.txt).
 
 [`apply-theme`](dotfiles/.local/bin/apply-theme) applies dark or light to all of them, as named in `~/.cache/current_theme`. It and the hyprpaper and rofi configs contain my home directory and monitor names: change those first.
 
-## Profile images
+## Where it is used
 
-The images in the [profile README](../README.md) use this palette. To change them, edit [`profile/content.mjs`](../profile/content.mjs) and run `node profile/build.mjs`.
+[My website](../site) and [profile README](../README.md) take their colours, fonts, logo and wallpapers from this folder. After a change here, run `npm run profile` to redraw the profile; the website follows when it is deployed.

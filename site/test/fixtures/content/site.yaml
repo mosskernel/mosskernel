@@ -1,0 +1,10 @@
+title: "Test Site: projects"
+name: test name
+intro: An intro line.
+status: A status line.
+description: A "quoted" & <tagged> description.
+links:
+  - label: GitHub
+    href: https://github.com/example
+  - label: Email
+    href: mailto:test@example.com
